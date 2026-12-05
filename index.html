@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit de habilidades</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: cercana y clara, como el resto del aplicativo Ruta de Empleabilidad
+   IDEA: un kit de herramientas: siete fichas de habilidad siempre a la mano y una situación a la vez para emparejar
+   PICTURE: la tarjeta de la situación arriba y, debajo, las siete fichas con su ícono, listas para tocar o arrastrar
+   COLOUR and TYPE: estilo de la Ruta (Mulish, gris #ebebeb, tarjetas blancas, rojo Univalle #d0202e)
+   LAYOUT: una columna a todo el ancho del recuadro de Genially; fichas en 4+3 en pantallas anchas y en dos columnas en el celular */
+:root{
+  --bg:#ebebeb; --surface:#ffffff; --surface-2:#f3f1ee; --line:rgba(44,38,32,.16);
+  --fg:#2c2620; --muted:#6b6155; --accent:#d0202e; --accent-dark:#a8141f; --accent-ink:#ffffff; --accent-soft:#f6dfe0;
+  --ok:#1f7a4a; --ok-soft:#e3f2e9; --mid:#d97706;
+  --f:"Mulish", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --ok:#6fd39d; --ok-soft:#173126; --mid:#f5a524; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --surface:#1b222b; --surface-2:#242d38; --line:#33404e;
+  --fg:#e8edf2; --muted:#9aa7b5; --accent:#f07a82; --accent-dark:#e0606a; --accent-ink:#1a0d0f; --accent-soft:#3a2026;
+  --ok:#6fd39d; --ok-soft:#173126; --mid:#f5a524; color-scheme:dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f);overflow-x:hidden;padding:16px 16px 32px;max-width:100vw}
+.wrap{display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.75rem;font-weight:700}
+h2{font-size:1.35rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4vw,28px);display:flex;flex-direction:column;gap:16px}
+button{font:inherit}
+.btn{border:1px solid var(--accent);border-radius:999px;padding:11px 22px;min-height:44px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:hover:not(:disabled){background:var(--accent-dark);border-color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.end{justify-content:flex-end}
+.ic{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center}
+.ic svg{width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* inicio */
+.splash{align-items:flex-start;padding:clamp(24px,5vw,44px)}
+.splash h2{font-size:1.6rem;max-width:22em}
+.big-ic{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.big-ic svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tip{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.splash .row{align-self:stretch}
+.cbar{align-self:stretch;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:count 10s linear forwards}
+@keyframes count{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:12px;align-items:center;background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)}
+
+/* juego */
+.prog{display:flex;flex-direction:column;gap:8px}
+.prog .top{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.prog .track{height:8px;border-radius:4px;background:var(--surface);overflow:hidden}
+.prog .fill{height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.sit{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3.5vw,28px);display:flex;gap:16px;align-items:flex-start;cursor:grab;transition:transform .2s ease, box-shadow .2s ease}
+.sit.dragging{opacity:.5}
+.sit .mark{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center}
+.sit .mark svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sit p{font-size:1.15rem;line-height:1.5}
+.sit.quote p{font-style:italic}
+.sit.in{animation:sitIn .35s ease}
+@media (max-width:600px){.sit .mark{display:none}.sit p{font-size:1.05rem}}
+@keyframes sitIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ask{font-weight:700}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skill{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:10px 12px;min-height:56px;cursor:pointer;text-align:left;font-weight:700;font-size:.95rem;line-height:1.2;transition:border-color .15s,background .15s,transform .15s}
+.skill .ic{width:34px;height:34px}
+.skill .ic svg{width:20px;height:20px}
+.skill:hover:not(:disabled),.skill.over{border-color:var(--accent);background:var(--accent-soft)}
+.skill.over{transform:scale(1.03)}
+.skill:disabled{cursor:default}
+.skill.picked-ok{border-color:var(--ok);background:var(--ok-soft)}
+.skill.picked-no{border-color:var(--accent);background:var(--accent-soft)}
+.hint{font-size:.85rem;color:var(--muted)}
+.drag-only{display:none}
+@media (hover:hover) and (pointer:fine){.drag-only{display:inline}}
+
+/* ventana de retroalimentación */
+.veil{position:fixed;inset:0;z-index:6;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:center;padding:16px;overflow-y:auto}
+.win{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.14);width:100%;max-width:540px;padding:24px;display:flex;flex-direction:column;gap:12px;animation:winIn .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes winIn{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.verdict{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800}
+.verdict svg{width:28px;height:28px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.verdict.ok{color:var(--ok)}.verdict.ok svg{stroke:var(--ok)}
+.verdict.no{color:var(--accent)}.verdict.no svg{stroke:var(--accent)}
+.win p{font-size:1.05rem}
+
+/* resultado */
+.score{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.big{font-size:2.6rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big.hi{color:var(--ok)}.big.mid{color:var(--mid)}.big.lo{color:var(--accent)}
+.review{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.review li{background:var(--surface-2);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.review .q{font-style:normal}
+.review .ans{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem}
+.review .ans span b{font-weight:800}
+.review .you{color:var(--accent)}
+.review .right{color:var(--ok)}
+.review .why{font-size:.95rem}
+.rule{border-radius:10px;background:var(--surface-2);padding:12px 14px}
+
+@media (prefers-reduced-motion:no-preference){.panel{animation:in .25s ease-out}@keyframes in{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){.cbar{display:none}.sit.in,.win{animation:none}.prog .fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Kit de habilidades para liderar</span>
+    <h1>¿Qué habilidad está en juego?</h1>
+  </header>
+  <main id="view" aria-live="polite" style="display:flex;flex-direction:column;gap:16px"></main>
+</div>
+
+<template id="inicio">
+  <section class="panel splash">
+    <span class="big-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M11 13v2h2v-2"/></svg></span>
+    <span class="eyebrow">Actividad</span>
+    <h2>Es tiempo de poner en práctica tus conocimientos</h2>
+    <p>Pon a prueba lo que aprendiste sobre las siete habilidades que fortalecen el liderazgo.</p>
+    <p class="tip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span><b>Si estás desde el celular,</b> amplía la pantalla para visualizar bien la actividad.</span></p>
+    <div class="cbar" aria-hidden="true"><i></i></div>
+    <div class="row end"><button class="btn" id="go" type="button">Continuar</button></div>
+  </section>
+</template>
+
+<template id="instrucciones">
+  <section class="panel">
+    <h2>Cómo funciona</h2>
+    <ol class="steps">
+      <li><b>1</b><span>Lee cada situación y emparéjala con la habilidad que mejor la describe.</span></li>
+      <li><b>2</b><span>¿Cómo hacerlo? Tan fácil como tocar la ficha o arrastrar la situación hasta ella.</span></li>
+      <li><b>3</b><span>Verás de inmediato si acertaste. Al final, repasarás las respuestas.</span></li>
+    </ol>
+    <p class="muted small">Ojo: algunas situaciones podrían encajar con más de una habilidad. Busca la que mejor la describe.</p>
+    <div class="row end"><button class="btn" id="start" type="button">Comenzar</button></div>
+  </section>
+</template>
+
+<script>
+{
+const ICON={
+ 'Adaptabilidad':'<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>',
+ 'Innovación':'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ 'Pensamiento estratégico':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ 'Redes de contacto':'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/>',
+ 'Resiliencia':'<path d="M12 21v-9"/><path d="M12 12c0-4 2.5-7 7-7 0 4-2.5 7-7 7z"/><path d="M12 15c0-3-2-5.5-6-5.5 0 3 2 5.5 6 5.5z"/>',
+ 'Toma de riesgos':'<path d="M3 20l6-11 4 6 3-4 5 9z"/><path d="M14 5V2l4 1.5-4 1.5"/>',
+ 'Aprendizaje continuo':'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'
+};
+const SK=Object.keys(ICON);
+const WHY={
+ 'Adaptabilidad':'Aquí no se trata de adaptarse a una situación que ya cambió.',
+ 'Innovación':'Aquí no se propone una idea o una solución nueva.',
+ 'Pensamiento estratégico':'Aquí no se trata de anticiparse ni de decidir pensando en una meta futura.',
+ 'Redes de contacto':'La situación no gira en torno a relaciones que abran oportunidades.',
+ 'Resiliencia':'Aquí no hay un golpe o una dificultad de la que recuperarse.',
+ 'Toma de riesgos':'Aquí no hay una decisión incierta en la que se evalúe qué se puede ganar o perder.',
+ 'Aprendizaje continuo':'Aquí no se trata de formarse ni de buscar retroalimentación para mejorar.'
+};
+const BANK=[
+ {k:'Adaptabilidad',t:'Durante años, Mariana revisó cada entrega de su equipo antes de enviarla. Desde que trabajan con clientes en tres países y en distintos horarios, acordó con su equipo criterios de calidad y delegó que cada persona aprobara sus propias entregas.',x:'Mariana está ajustando su forma de liderar a una realidad que ya cambió.'},
+ {k:'Adaptabilidad',t:'Santiago lideraba un equipo de ventas que se reunía en persona cada lunes. Cuando la mitad del equipo se fue a trabajar desde otras ciudades, reemplazó esa reunión por mensajes de voz cortos y una llamada cada quince días.',x:'Santiago encuentra otra manera de acompañar al equipo en una situación distinta.'},
+ {k:'Adaptabilidad',q:1,t:'Con Juliana funciona dejar todo por escrito; con Felipe, una conversación de cinco minutos en el pasillo. Mi trabajo es encontrar cómo llegarle a cada uno.',x:'Se trata de ajustar el estilo de liderazgo a lo que necesita cada persona.'},
+ {k:'Innovación',t:'En la fundación donde trabaja Laura, las familias hacían fila desde las 5 de la mañana para inscribirse. Ella propuso asignar turnos por WhatsApp, y el equipo diseñó el sistema en una semana.',x:'Laura creó una solución distinta para un problema que todos daban por normal.'},
+ {k:'Innovación',q:1,t:'Cada viernes dedicamos media hora a una sola pregunta: ¿qué proceso podríamos mejorar implementando un cambio?',x:'Se trata de cuestionar lo habitual para encontrar mejores formas de hacer las cosas.'},
+ {k:'Innovación',t:'Juan, representante estudiantil, notó que casi nadie leía los correos de la facultad. Con dos compañeros creó un boletín de audio de tres minutos que circula por WhatsApp cada lunes.',x:'Juan crea una manera nueva de que la información llegue a sus compañeros.'},
+ {k:'Pensamiento estratégico',t:'Antes de aceptar un nuevo proyecto, Camila revisa con su equipo qué otras tareas se retrasarían y si ese proyecto los acerca a la meta del año.',x:'Camila no está apostando ante la incertidumbre: está decidiendo qué hacer hoy en función de hacia dónde quiere llegar.'},
+ {k:'Pensamiento estratégico',t:'Lucía coordina un semillero de investigación. Este semestre propuso no presentarse a tres convocatorias pequeñas para concentrarse en el artículo que quieren publicar el próximo año.',x:'Lucía no está apostando ante la incertidumbre: renuncia a lo inmediato para concentrarse en una meta a mediano plazo.'},
+ {k:'Pensamiento estratégico',t:'En octubre, Óscar revisa con su equipo qué clientes podrían no renovar contrato el próximo año y prepara desde ya un plan para cada caso.',x:'Óscar se anticipa a un problema antes de que ocurra.'},
+ {k:'Redes de contacto',t:'Valentina, recién egresada, coordina su primer proyecto y no encuentra quién le ayude con el diseño gráfico. Escribe a dos compañeros de su promoción, que le recomiendan a una diseñadora con experiencia en el sector.',x:'Valentina resuelve la necesidad del proyecto gracias a las relaciones que ha construido.'},
+ {k:'Redes de contacto',q:1,t:'Cuando alguien de mi equipo quiere crecer en analítica de datos, le presento a las personas que conozco en ese campo. Mis contactos también son para ellos.',x:'Quien lidera pone su red al servicio del crecimiento de su equipo.'},
+ {k:'Redes de contacto',t:'Diego va cada mes al encuentro de egresados de su facultad. Allí conoció a la gerente que hoy es la principal aliada de su emprendimiento.',x:'Diego cultiva relaciones que terminan abriendo oportunidades para su negocio.'},
+ {k:'Resiliencia',t:'Martín perdió a su principal cliente en marzo. En abril se reunió con su equipo para revisar qué falló, y en mayo ya tenían una nueva propuesta de servicio.',x:'Hay un golpe del que recuperarse: Martín no se queda en la pérdida, aprende de ella y sigue adelante con su equipo.'},
+ {k:'Resiliencia',t:'Después de que el comité rechazara su propuesta, Paula se tomó la tarde para despejarse, pidió los comentarios de los evaluadores y la presentó de nuevo dos meses después, más sólida.',x:'Lo central es cómo Paula se repone de un rechazo, incluido darse un espacio para cuidarse antes de volver a intentarlo.'},
+ {k:'Resiliencia',q:1,t:'Ese mes fue muy duro para el equipo. No hicimos como si nada: hablamos de lo que pasó, nos dimos unos días más de plazo y retomamos.',x:'El equipo atraviesa una dificultad y se recupera reconociéndola y cuidándose, en lugar de seguir como si nada hubiera pasado.'},
+ {k:'Toma de riesgos',q:1,t:'Prefiero que lo probemos con un solo cliente este mes. Si funciona, lo extendemos; si no, habremos perdido poco.',x:'Lo central no es la idea, sino cómo se decide ante la incertidumbre: se avanza, pero limitando lo que se puede perder.'},
+ {k:'Toma de riesgos',t:'A Natalia le ofrecen liderar un equipo nuevo en otra ciudad. Antes de aceptar, habla con dos personas que trabajaron allí, revisa sus finanzas y define cuánto tiempo se dará para evaluar si funciona.',x:'Natalia enfrenta una decisión incierta y la toma después de evaluar qué puede ganar y qué puede perder.'},
+ {k:'Toma de riesgos',t:'Ricardo se ofrece a liderar un proyecto que nadie quiere porque ya fracasó dos veces. Pide un mes para diagnosticarlo y acuerda con su jefa qué pasará si no funciona.',x:'El fracaso no fue de Ricardo: él decide asumir un reto incierto, con un plan para el peor escenario.'},
+ {k:'Aprendizaje continuo',q:1,t:'Cada cierre de proyecto realizo una reunión con mi equipo para conocer qué aspectos podría mejorar como líder.',x:'Quien lidera busca de forma activa cómo mejorar su propia práctica, tomando en cuenta la retroalimentación de su equipo.'},
+ {k:'Aprendizaje continuo',t:'Al ver que su equipo empezaba a usar herramientas de inteligencia artificial, Sofía tomó un curso corto los sábados para entender cómo funcionan antes de decidir cómo usarlas.',x:'Sofía se prepara aprendiendo antes de que el cambio la obligue a reaccionar.'},
+ {k:'Aprendizaje continuo',t:'Jorge anota, después de cada proyecto, qué funcionó, qué no y qué haría diferente. Lo relee antes de empezar el siguiente.',x:'Jorge convierte cada experiencia en aprendizaje para hacerlo mejor la próxima vez.'}
+];
+const N=10;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const up=()=>window.scrollTo({top:0,behavior:'smooth'});
+const svg=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const fresh=()=>({screen:'intro',deck:shuffle(BANK).slice(0,N),i:0,ans:[]});
+let st=fresh(), introT=0;
+const view=document.getElementById('view');
+
+function introView(){
+  view.innerHTML=''; view.appendChild(document.getElementById('inicio').content.cloneNode(true));
+  const go=()=>{clearTimeout(introT); if(st.screen!=='intro')return; st.screen='how'; render(); up()};
+  document.getElementById('go').onclick=go; introT=setTimeout(go,10000);
+}
+function howView(){
+  view.innerHTML=''; view.appendChild(document.getElementById('instrucciones').content.cloneNode(true));
+  document.getElementById('start').onclick=()=>{st.screen='play';render();up()};
+}
+
+function playView(){
+  const s=st.deck[st.i], ok=st.ans.filter(a=>a.ok).length;
+  view.innerHTML=`<div class="prog"><div class="top"><span>Situación ${st.i+1} de ${N}</span><span>Aciertos: ${ok}</span></div><div class="track"><div class="fill" style="width:${st.i/N*100}%"></div></div></div>
+    <article class="sit in${s.q?' quote':''}" id="sit" draggable="true" aria-label="Situación">
+      <span class="mark">${s.q?'<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>'}</span>
+      <p>${s.q?'“'+esc(s.t)+'”':esc(s.t)}</p>
+    </article>
+    <p class="ask">¿Qué habilidad describe mejor esta situación?</p>
+    <div class="skills" id="skills">${SK.map((k,n)=>`<button class="skill" type="button" data-k="${n}"><span class="ic">${svg(k)}</span><span>${esc(k)}</span></button>`).join('')}</div>
+    <p class="hint drag-only">También puedes arrastrar la situación hasta una ficha.</p>`;
+  const btns=[...view.querySelectorAll('.skill')];
+  btns.forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  const sit=document.getElementById('sit');
+  sit.addEventListener('dragstart',e=>{try{e.dataTransfer.setData('text/plain','sit');e.dataTransfer.effectAllowed='move'}catch(_){} sit.classList.add('dragging')});
+  sit.addEventListener('dragend',()=>{sit.classList.remove('dragging');btns.forEach(b=>b.classList.remove('over'))});
+  btns.forEach(b=>{
+    b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('over')});
+    b.addEventListener('dragleave',()=>b.classList.remove('over'));
+    b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('over');pick(+b.dataset.k)});
+  });
+}
+
+function pick(n){
+  if(document.getElementById('veil'))return;
+  const s=st.deck[st.i], k=SK[n], ok=k===s.k;
+  st.ans.push({s,pick:k,ok});
+  const b=view.querySelector(`.skill[data-k="${n}"]`); if(b)b.classList.add(ok?'picked-ok':'picked-no');
+  view.querySelectorAll('.skill').forEach(x=>x.disabled=true);
+  const last=st.i===N-1;
+  const veil=document.createElement('div'); veil.className='veil'; veil.id='veil';
+  veil.innerHTML=`<div class="win" role="dialog" aria-modal="true" aria-labelledby="vt">
+      <div class="verdict ${ok?'ok':'no'}" id="vt">${ok?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>¡Exacto!':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 9 6 6M15 9l-6 6"/></svg>No es '+esc(k)}</div>
+      <p>${esc(ok?s.x:WHY[k])}</p>
+      <div class="row end"><button class="btn" id="next" type="button">${last?'Ver mi resultado':'Siguiente situación'}</button></div>
+    </div>`;
+  document.body.appendChild(veil);
+  const nb=document.getElementById('next'); nb.onclick=next; try{nb.focus({preventScroll:true})}catch(_){}
+}
+
+function next(){
+  const v=document.getElementById('veil'); if(v)v.remove();
+  if(st.i<N-1){st.i++;render();up()}else{st.screen='end';render();up()}
+}
+
+function endView(){
+  const ok=st.ans.filter(a=>a.ok).length, wrong=st.ans.filter(a=>!a.ok);
+  const cls=ok>=8?'hi':ok>=5?'mid':'lo';
+  const msg=ok===N?['Tienes el kit completo','Reconociste todas las habilidades, incluso en las situaciones que podían confundirse. Ahora el reto es ponerlas en práctica.']
+   :ok>=8?['Conoces bien tu kit','Identificaste la mayoría de las habilidades. Revisa abajo las situaciones en las que dudaste: ahí está la diferencia entre una habilidad y otra.']
+   :ok>=5?['Vas por buen camino','Reconoces varias habilidades, pero algunas todavía se confunden entre sí. El repaso de abajo te ayuda a distinguirlas.']
+   :['Vale la pena repasar','Varias habilidades se parecen entre sí y es normal confundirlas al principio. Lee el repaso de abajo y vuelve a intentarlo: te saldrán situaciones distintas.'];
+  view.innerHTML=`<section class="panel">
+    <span class="eyebrow">Tu resultado</span>
+    <div class="score"><div class="big ${cls}">${ok} de ${N}</div><h2>${msg[0]}</h2></div>
+    <p>${msg[1]}</p>
+    ${wrong.length?`<h3>Repaso de las situaciones en las que te equivocaste</h3>
+    <ul class="review">${wrong.map(a=>`<li>
+      <p class="q">${a.s.q?'“'+esc(a.s.t)+'”':esc(a.s.t)}</p>
+      <div class="ans"><span class="you">Elegiste: <b>${esc(a.pick)}</b></span><span class="right">Respuesta correcta: <b>${esc(a.s.k)}</b></span></div>
+      <p class="why">${esc(a.s.x)}</p></li>`).join('')}</ul>`:''}
+    <div class="row end"><button class="btn" id="again" type="button">Intentarlo de nuevo</button></div>
+  </section>`;
+  document.getElementById('again').onclick=()=>{st=fresh();st.screen='play';render();up()};
+}
+
+function render(){if(st.screen==='intro')introView();else if(st.screen==='how')howView();else if(st.screen==='play')playView();else endView()}
+render();
+}
+</script>
+</body>
+</html>
