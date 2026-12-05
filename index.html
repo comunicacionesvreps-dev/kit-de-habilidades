@@ -132,18 +132,6 @@ button{font:inherit}
   <main id="view" aria-live="polite" style="display:flex;flex-direction:column;gap:16px"></main>
 </div>
 
-<template id="inicio">
-  <section class="panel splash">
-    <span class="big-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M11 13v2h2v-2"/></svg></span>
-    <span class="eyebrow">Actividad</span>
-    <h2>Es tiempo de poner en práctica tus conocimientos</h2>
-    <p>Pon a prueba lo que aprendiste sobre las siete habilidades que fortalecen el liderazgo.</p>
-    <p class="tip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span><b>Si estás desde el celular,</b> amplía la pantalla para visualizar bien la actividad.</span></p>
-    <div class="cbar" aria-hidden="true"><i></i></div>
-    <div class="row end"><button class="btn" id="go" type="button">Continuar</button></div>
-  </section>
-</template>
-
 <template id="instrucciones">
   <section class="panel">
     <h2>Cómo funciona</h2>
@@ -206,15 +194,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const up=()=>window.scrollTo({top:0,behavior:'smooth'});
 const svg=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const fresh=()=>({screen:'intro',deck:shuffle(BANK).slice(0,N),i:0,ans:[]});
-let st=fresh(), introT=0;
+const fresh=()=>({screen:'how',deck:shuffle(BANK).slice(0,N),i:0,ans:[]});
+let st=fresh();
 const view=document.getElementById('view');
 
-function introView(){
-  view.innerHTML=''; view.appendChild(document.getElementById('inicio').content.cloneNode(true));
-  const go=()=>{clearTimeout(introT); if(st.screen!=='intro')return; st.screen='how'; render(); up()};
-  document.getElementById('go').onclick=go; introT=setTimeout(go,10000);
-}
 function howView(){
   view.innerHTML=''; view.appendChild(document.getElementById('instrucciones').content.cloneNode(true));
   document.getElementById('start').onclick=()=>{st.screen='play';render();up()};
@@ -285,7 +268,7 @@ function endView(){
   document.getElementById('again').onclick=()=>{st=fresh();st.screen='play';render();up()};
 }
 
-function render(){if(st.screen==='intro')introView();else if(st.screen==='how')howView();else if(st.screen==='play')playView();else endView()}
+function render(){if(st.screen==='how')howView();else if(st.screen==='play')playView();else endView()}
 render();
 }
 </script>
